@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Search Client</title>
+  <style>
+    body {
+      font-family: 'Segoe UI', Arial, sans-serif;
+      background: url("https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQs2_28RpzU4eAKFgOqNmbiTI8NS40wG-m4NQ&s") no-repeat center center fixed;
+      background-size: cover;
+      backdrop-filter: blur(3px);
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+      margin: 0;
+    }
+
+    .search-container {
+      background: rgba(255, 255, 255, 0.9);
+      padding: 40px;
+      border-radius: 16px;
+      box-shadow: 0 10px 25px rgba(0,0,0,0.2);
+      width: 380px;
+      text-align: center;
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
+    }
+
+    .search-container:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 15px 30px rgba(0,0,0,0.3);
+    }
+
+    h2 {
+      color: #2e2e2e;
+      margin-bottom: 10px;
+    }
+
+    p {
+      color: #555;
+      margin-bottom: 15px;
+    }
+
+    .ssn-group {
+      display: flex;
+      justify-content: center;
+      gap: 6px;
+    }
+
+    .ssn-group input {
+      width: 60px;
+      padding: 10px;
+      border-radius: 8px;
+      border: 1px solid #ccc;
+      font-size: 1em;
+      text-align: center;
+    }
+
+    .ssn-group input:nth-child(2) {
+      width: 40px;
+    }
+
+    .ssn-group input:nth-child(3) {
+      width: 70px;
+    }
+
+    input[type="text"] {
+      width: 90%;
+      margin: 10px 0;
+      padding: 10px;
+      border-radius: 8px;
+      border: 1px solid #ccc;
+      font-size: 1em;
+    }
+
+    button {
+      padding: 10px 20px;
+      border: none;
+      border-radius: 8px;
+      cursor: pointer;
+      color: white;
+      font-weight: bold;
+      transition: background 0.3s ease, transform 0.2s ease;
+    }
+
+    #searchBtn {
+      background: #2196F3;
+    }
+    #searchBtn:hover {
+      background: #1976D2;
+      transform: scale(1.05);
+    }
+
+    .back {
+      background: #777;
+      display: block;
+      width: 100%;
+      margin-top: 15px;
+    }
+    .back:hover {
+      background: #666;
+      transform: scale(1.02);
+    }
+
+    #searchResult {
+      margin-top: 20px;
+      font-size: 1.05em;
+    }
+
+    @media (max-width: 420px) {
+      .search-container {
+        width: 85%;
+        padding: 30px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="search-container">
+    <h2>Search for Client</h2>
+    <p>Enter SSN or Credit Card Number</p>
+
+    <div class="ssn-group">
+      <input type="text" id="ssn1" maxlength="3" placeholder="XXX">
+      <input type="text" id="ssn2" maxlength="2" placeholder="XX">
+      <input type="text" id="ssn3" maxlength="4" placeholder="XXXX">
+    </div>
+
+    <input type="text" id="ccn" placeholder="Credit Card Number">
+    <button id="searchBtn">Search</button>
+
+    <div id="searchResult"></div>
+
+    <button onclick="window.location.href='index.html'" class="back">⬅ Go Back</button>
+  </div>
+
+  <script>
+    // Auto-focus next SSN box when max length is reached
+    const ssn1 = document.getElementById('ssn1');
+    const ssn2 = document.getElementById('ssn2');
+    const ssn3 = document.getElementById('ssn3');
+
+    ssn1.addEventListener('input', () => {
+      if (ssn1.value.length === 3) ssn2.focus();
+    });
+    ssn2.addEventListener('input', () => {
+      if (ssn2.value.length === 2) ssn3.focus();
+    });
+
+    document.getElementById('searchBtn').addEventListener('click', () => {
+      const ssn = ssn1.value.trim() + ssn2.value.trim() + ssn3.value.trim();
+      const ccn = document.getElementById('ccn').value.trim();
+      const resultDiv = document.getElementById('searchResult');
+      resultDiv.innerHTML = '';
+
+      if (ssn === '123456789' || ccn === '1234123412341234') {
+        resultDiv.innerHTML = `
+          <p>Client found: <strong>John Doe</strong></p>
+          <button onclick="window.location.href='verify.html'" style="background:#4CAF50;">New Interaction</button>
+        `;
+      } else {
+        resultDiv.innerHTML = `<p style="color:red;">No client found</p>`;
+      }
+    });
+  </script>
+</body>
+</html>

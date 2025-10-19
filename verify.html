@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Client Verification</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: url("https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQs2_28RpzU4eAKFgOqNmbiTI8NS40wG-m4NQ&s") no-repeat center center fixed;
+      background-size: cover;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+      margin: 0;
+    }
+    .verify-container {
+      background: rgba(255, 255, 255, 0.9);
+      padding: 30px;
+      border-radius: 12px;
+      box-shadow: 0 0 10px rgba(0,0,0,0.2);
+      width: 400px;
+      text-align: center;
+    }
+    .methods label {
+      display: block;
+      margin: 8px 0;
+      font-size: 16px;
+    }
+    button {
+      padding: 10px 20px;
+      margin-top: 10px;
+      border: none;
+      border-radius: 8px;
+      font-weight: bold;
+      cursor: pointer;
+      color: white;
+    }
+    .main-btn { background: #4CAF50; }
+    .back {
+      background: #777;
+      display: block;
+      width: 100%;
+      margin-top: 15px;
+    }
+    input[type="radio"] {
+      transform: scale(1.2);
+      margin-right: 8px;
+    }
+    input[type="text"] {
+      padding: 8px;
+      border-radius: 6px;
+      border: 1px solid #ccc;
+      width: 80%;
+      margin-top: 10px;
+    }
+    .hidden { display: none; }
+  </style>
+</head>
+<body>
+  <div class="verify-container">
+    <h2>John Doe</h2>
+
+    <h3>Select Verification Method</h3>
+    <div class="methods">
+      <label><input type="radio" name="method" value="otp"> OTP</label>
+      <label><input type="radio" name="method" value="other"> Other Method</label>
+      <label><input type="radio" name="method" value="transfer"> Transfer from Partner</label>
+    </div>
+
+    <div id="otpSection" class="hidden">
+      <h4>Registered Number:</h4>
+      <label><input type="radio" name="phone" id="otpPhone"> 123-456-7777</label><br>
+      <button id="sendOtpBtn" class="main-btn hidden">Send OTP</button>
+
+      <div id="otpInput" class="hidden">
+        <input type="text" id="otpCode" placeholder="Enter OTP" maxlength="6">
+        <button id="verifyOtpBtn" class="main-btn">Verify</button>
+      </div>
+      <p id="otpMessage"></p>
+    </div>
+
+    <button onclick="window.location.href='index.html'" class="back">⬅ Go Back</button>
+  </div>
+
+  <script>
+    const otpSection = document.getElementById('otpSection');
+    const otpPhone = document.getElementById('otpPhone');
+    const sendOtpBtn = document.getElementById('sendOtpBtn');
+    const otpInput = document.getElementById('otpInput');
+    const verifyOtpBtn = document.getElementById('verifyOtpBtn');
+    const otpMessage = document.getElementById('otpMessage');
+    const otpCodeInput = document.getElementById('otpCode');
+
+    // Allow only numeric input
+    otpCodeInput.addEventListener('input', () => {
+      otpCodeInput.value = otpCodeInput.value.replace(/[^0-9]/g, '');
+    });
+
+    document.querySelectorAll('input[name="method"]').forEach(radio => {
+      radio.addEventListener('change', () => {
+        if (radio.value === 'otp') {
+          otpSection.classList.remove('hidden');
+        } else {
+          otpSection.classList.add('hidden');
+        }
+      });
+    });
+
+    otpPhone.addEventListener('change', () => {
+      sendOtpBtn.classList.remove('hidden');
+    });
+
+    sendOtpBtn.addEventListener('click', () => {
+      otpInput.classList.remove('hidden');
+    });
+
+    verifyOtpBtn.addEventListener('click', () => {
+      const code = otpCodeInput.value.trim();
+      if (code === '123456') {
+        alert('✅ The customer is successfully verified!');
+        otpMessage.textContent = '';
+      } else {
+        otpMessage.textContent = '❌ Incorrect OTP.';
+        otpMessage.style.color = 'red';
+      }
+    });
+  </script>
+</body>
+</html>
